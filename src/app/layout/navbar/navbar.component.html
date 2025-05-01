@@ -1,0 +1,48 @@
+<!-- Navigation Bar -->
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-content">
+      <!-- Logo and Brand -->
+      <div class="navbar-brand">
+        <a routerLink="/" class="brand-logo">
+          <svg class="logo-img" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#0084ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="7" r="4" stroke="#0084ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75" stroke="#0084ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text">VolunteerManagrr</span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="desktop-menu">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Home</a>
+        <a routerLink="/add-volunteer" routerLinkActive="active" class="nav-link">Add Volunteer</a>
+        <a routerLink="/view-volunteers" routerLinkActive="active" class="nav-link">View Volunteers</a>
+        <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
+        <a routerLink="/register" routerLinkActive="active" class="nav-link">Register</a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button 
+        type="button" 
+        (click)="toggleMenu()"
+        class="mobile-menu-btn" 
+        aria-label="Toggle navigation menu"
+        [attr.aria-expanded]="isMenuOpen">
+        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-menu" [class.hidden]="!isMenuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="mobile-nav-link">Home</a>
+      <a routerLink="/add-volunteer" routerLinkActive="active" class="mobile-nav-link">Add Volunteer</a>
+      <a routerLink="/view-volunteers" routerLinkActive="active" class="mobile-nav-link">View Volunteers</a>
+      <a routerLink="/login" routerLinkActive="active" class="mobile-nav-link">Login</a>
+      <a routerLink="/register" routerLinkActive="active" class="mobile-nav-link">Register</a>
+    </div>
+  </div>
+</nav> 

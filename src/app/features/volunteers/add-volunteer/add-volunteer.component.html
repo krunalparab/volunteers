@@ -1,0 +1,113 @@
+<div class="container">
+  <!-- Page Title -->
+  <h1 class="page-title">Add New Volunteer</h1>
+  <p class="page-subtitle">Register a volunteer for the event</p>
+
+  <!-- Alert Messages -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    <p>{{ successMessage }}</p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="form-card">
+    <form [formGroup]="volunteerForm" (ngSubmit)="onSubmit()">
+      <!-- Personal Info Section -->
+      <div class="form-section">
+        <h2 class="section-title">Personal Information</h2>
+        
+        <!-- Name Field -->
+        <div class="form-group">
+          <label for="vol_name">Full Name <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="vol_name" 
+            formControlName="vol_name"
+            placeholder="Enter full name"
+          >
+          <div *ngIf="volunteerForm.get('vol_name')?.invalid && volunteerForm.get('vol_name')?.touched" class="error-message">
+            <span *ngIf="volunteerForm.get('vol_name')?.errors?.['required']">Name is required</span>
+            <span *ngIf="volunteerForm.get('vol_name')?.errors?.['minlength']">Name must be at least 3 characters</span>
+          </div>
+        </div>
+
+        <!-- Department Field -->
+        <div class="form-group">
+          <label for="vol_dept">Department <span class="required">*</span></label>
+          <select 
+            id="vol_dept" 
+            formControlName="vol_dept"
+          >
+            <option value="" disabled selected>Select department</option>
+            <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+          </select>
+          <div *ngIf="volunteerForm.get('vol_dept')?.invalid && volunteerForm.get('vol_dept')?.touched" class="error-message">
+            Department is required
+          </div>
+        </div>
+
+        <!-- Role Field -->
+        <div class="form-group">
+          <label for="vol_role">Role <span class="required">*</span></label>
+          <select 
+            id="vol_role" 
+            formControlName="vol_role"
+          >
+            <option value="" disabled selected>Select role</option>
+            <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+          </select>
+          <div *ngIf="volunteerForm.get('vol_role')?.invalid && volunteerForm.get('vol_role')?.touched" class="error-message">
+            Role is required
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info Section -->
+      <div class="form-section">
+        <h2 class="section-title">Contact Information</h2>
+
+        <!-- Phone Number Field -->
+        <div class="form-group">
+          <label for="vol_phone">Contact Number <span class="required">*</span></label>
+          <input 
+            type="tel" 
+            id="vol_phone" 
+            formControlName="vol_phone"
+            placeholder="10-digit number"
+          >
+          <div *ngIf="volunteerForm.get('vol_phone')?.invalid && volunteerForm.get('vol_phone')?.touched" class="error-message">
+            <span *ngIf="volunteerForm.get('vol_phone')?.errors?.['required']">Contact number is required</span>
+            <span *ngIf="volunteerForm.get('vol_phone')?.errors?.['pattern']">Enter a valid 10-digit number</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <a 
+          routerLink="/view-volunteers" 
+          class="btn btn-secondary"
+        >
+          Cancel
+        </a>
+        <button 
+          type="submit" 
+          [disabled]="isSubmitting" 
+          class="btn btn-primary"
+        >
+          <span *ngIf="!isSubmitting">Register Volunteer</span>
+          <span *ngIf="isSubmitting" class="loading-spinner">
+            <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Processing...
+          </span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

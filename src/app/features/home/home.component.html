@@ -1,0 +1,43 @@
+<div class="min-h-[calc(100vh-200px)] flex items-center bg-gradient-to-br from-white via-blue-50 to-white">
+  <div class="container mx-auto px-4 py-16">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Left Content -->
+      <div class="text-left">
+        <h1 class="text-5xl md:text-7xl font-bold mb-6">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">Volunteer</span>
+          <br />
+          <span class="text-gray-800">Platform</span>
+        </h1>
+        <p class="text-xl text-gray-600 mb-12 max-w-2xl">
+          Discover exciting volunteer opportunities and make a difference. 
+          Connect with organizations, track your impact, and join a community of change-makers.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a 
+            routerLink="/volunteers/add" 
+            class="inline-flex items-center px-8 py-4 bg-blue-500 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-600 transition-all duration-300 hover:shadow-xl"
+          >
+            Explore Events
+          </a>
+          <a 
+            routerLink="/register" 
+            class="inline-flex items-center px-8 py-4 bg-white text-blue-500 border-2 border-blue-500 font-semibold rounded-lg hover:bg-blue-50 transition-all duration-300"
+          >
+            Register Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Image -->
+      <div class="hidden md:block relative">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-blue-400 rounded-full opacity-10 blur-3xl"></div>
+        <div class="relative z-10">
+          <svg class="w-full h-auto" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M200 50L350 150L200 250L50 150L200 50Z" fill="#0EA5E9" fill-opacity="0.2"/>
+            <path d="M200 100L300 166.603L200 233.205L100 166.603L200 100Z" fill="#0EA5E9"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

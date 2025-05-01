@@ -6,6 +6,50 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    /* Reset any problematic background patterns */
+    body::before, body::after,
+    app-root::before, app-root::after {
+      display: none !important;
+    }
+    
+    /* Reset global background */
+    html, body {
+      background-color: #f8fafc !important;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    
+    /* Hide any unwanted background elements */
+    [class*="purple"], [style*="purple"] {
+      display: none !important;
+    }
+
+    /* Ensure navbar appears at the top */
+    app-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 80px;
+    }
+    
+    /* Ensure app-root fills the entire viewport */
+    app-root {
+      display: block;
+      min-height: 100vh;
+    }
+    
+    /* Reset any spacing between elements */
+    * {
+      margin-top: 0;
+      padding-top: 0;
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>

@@ -1,0 +1,126 @@
+<!-- Search Section -->
+<div class="view-volunteers-container">
+  <div class="content-wrapper">
+    <!-- Page Title -->
+    <div class="text-center mb-6">
+      <h1 class="text-2xl font-semibold text-gray-800">Volunteer Directory</h1>
+      <p class="text-gray-500 mt-1">Browse and manage all registered volunteers</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <input 
+          type="text" 
+          [(ngModel)]="searchQuery" 
+          (input)="onSearch()" 
+          placeholder="Search by name..." 
+          class="search-input"
+        >
+        <svg xmlns="http://www.w3.org/2000/svg" class="search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner"></div>
+      <p class="loading-text">Loading volunteers...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="!isLoading && error" class="error-state">
+      <svg xmlns="http://www.w3.org/2000/svg" class="error-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <h3 class="error-title">Something went wrong</h3>
+      <p class="error-message">{{ error }}</p>
+      <button (click)="loadVolunteers()" class="btn-retry">Try Again</button>
+    </div>
+
+    <!-- Volunteers Grid -->
+    <div *ngIf="!isLoading && !error" class="volunteers-grid">
+      <div *ngFor="let volunteer of filteredVolunteers" class="volunteer-card">
+        <!-- Volunteer Card -->
+        <div class="card-content">
+          <!-- Image Section -->
+          <div class="image-container">
+            <img
+              [src]="volunteer.image"
+              [alt]="volunteer.name + '\'s profile picture'"
+              title="Volunteer profile"
+              class="volunteer-image"
+              (error)="volunteer.image = 'assets/images/profile-placeholder.jpg'"
+            >
+          </div>
+
+          <!-- Content Section -->
+          <div class="card-details">
+            <h3 class="volunteer-name">{{ volunteer.name }}</h3>
+            
+            <!-- Details Grid -->
+            <div class="details-grid">
+              <div class="detail-item">
+                <p class="detail-label">Department</p>
+                <p class="detail-value">{{ volunteer.department }}</p>
+              </div>
+              <div class="detail-item">
+                <p class="detail-label">Club</p>
+                <p class="detail-value">{{ volunteer.club }}</p>
+              </div>
+              <div class="detail-item">
+                <p class="detail-label">Event</p>
+                <p class="detail-value">{{ volunteer.eventAssigned }}</p>
+              </div>
+              <div class="detail-item">
+                <p class="detail-label">Contact</p>
+                <p class="detail-value">{{ volunteer.contact }}</p>
+              </div>
+            </div>
+
+            <p class="volunteer-email">
+              {{ volunteer.email }}
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+              <button
+                (click)="viewDetails(volunteer.id)"
+                class="btn btn-view"
+              >
+                View More
+              </button>
+              
+              <button
+                *ngIf="isLoggedIn"
+                (click)="updateVolunteer(volunteer.id)"
+                class="btn btn-update"
+              >
+                Update
+              </button>
+              
+              <button
+                (click)="deleteVolunteer(volunteer.id)"
+                class="btn btn-delete"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && !error && filteredVolunteers.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+        </svg>
+      </div>
+      <h3 class="empty-title">No volunteers found</h3>
+      <p class="empty-message">Try adjusting your search or add new volunteers.</p>
+    </div>
+  </div>
+</div>
